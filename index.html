@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>monei</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: black;
+            color: white;
+            font-family: "Comic Sans MS", "Comic Sans", Arial, Helvetica, sans-serif;
+        }
+        .cudo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            z-index: 100;
+        }
+
+        .cudofny-text {
+            display: flex;
+            justify-content: center;
+            flex-direction: row;
+            align-items: center;
+            height: 100vh;
+            & * {
+                animation: tencza 5s linear 0s infinite;
+            }
+            & > h1, & > span {
+                cursor: pointer;
+                font-size: xx-large;
+                font-weight: bold;
+            }
+        }
+
+        #sparxie {
+            width: 100%;
+            height: auto;
+        }
+
+        @keyframes tencza {
+            from {
+                color: #6666ff;
+                text-decoration-color: #6666ff;
+            }
+            10% {
+                color: #0099ff;
+                text-decoration-color: #0099ff;
+            }
+            50% {
+                color: #00ff00;
+                text-decoration-color: #00ff00;
+            }
+            75% {
+                color: #ff3399;
+                text-decoration-color: #ff3399;
+            }
+            100% {
+                color: #6666ff;
+                text-decoration-color: #6666ff;
+            }
+        }
+
+        .sczalka-lewa {
+            animation: ruszDupeWPrawo 1.5s ease-in-out infinite alternate;
+            margin-right: 10px;
+        }
+
+        .sczalka-prawa {
+            animation: ruszDupeWLewo 1.5s ease-in-out infinite alternate;
+            margin-left: 10px;
+        }
+
+        @keyframes ruszDupeWLewo {
+            from {
+                transform: translateX(10px);
+            }
+            to {
+                transform: translateX(-5px);
+            }
+        }
+
+        @keyframes ruszDupeWPrawo {
+            from {
+                transform: translateX(-10px);
+            }
+            to {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cudo" style="display:none" id="dopokazania">
+        <video src="https://box.tanu.moe/erpMc3iCruRW.mp4" preload id="sparxie"></video>
+    </div>
+    <div class="cudofny-text" id="dowyjebania" onclick="poraNaShow();">
+        <span class="sczalka-lewa"><span>-&gt;</span></span>
+        <h1>plez press to recive 2000 dolar 100% legit no scam</h1>
+        <span class="sczalka-prawa"><span>&lt;-</span></span>
+    </div>
+    <script>
+        function poraNaShow() {
+            document.getElementById("dowyjebania").style.display = "none";
+            document.getElementById("dopokazania").style.display = "flex";
+            const video = document.getElementById("sparxie");
+            video.play();
+        }
+    </script>
+</body>
+</html>
